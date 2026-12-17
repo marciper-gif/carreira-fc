@@ -15,6 +15,7 @@
       --muted: #94a3b8;
       --gold: #eab308;
       --blue: #38bdf8;
+      --purple: #c084fc;
       --danger: #ef4444;
     }
 
@@ -31,7 +32,7 @@
 
     .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 940px;
       background: var(--card);
       border-radius: 16px;
       padding: 24px;
@@ -109,15 +110,15 @@
       padding: 10px 18px;
       border-radius: 12px;
       text-align: center;
-      min-width: 80px;
+      min-width: 82px;
     }
 
     .finance-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .pill {
       background: #1e293b;
@@ -127,6 +128,7 @@
     }
     .pill.money { color: var(--gold); border-color: rgba(234, 179, 8, 0.4); }
     .pill.contract { color: var(--blue); border-color: rgba(56, 189, 248, 0.4); }
+    .pill.moral { color: var(--accent); border-color: rgba(34, 197, 94, 0.4); }
 
     .stats-grid {
       display: grid;
@@ -145,12 +147,36 @@
     .stat-box span { display: block; font-size: 0.78rem; color: var(--muted); }
     .stat-box strong { font-size: 1.25rem; color: var(--text); }
 
-    .choice-box, .shop-box {
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.12), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .highlight-box h3 {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+    .highlight-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .choice-box, .shop-box, .history-panel {
       background: var(--panel);
       padding: 18px;
       border-radius: 12px;
       border: 1px solid #334155;
       margin-bottom: 18px;
+    }
+
+    .choice-box.intl-mode {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), var(--panel));
     }
 
     .choices-list {
@@ -166,9 +192,17 @@
       color: var(--text);
       border: 1px solid #475569;
       padding: 13px 15px;
-      line-height: 1.4;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .choice-btn:hover { background: #334155; border-color: var(--accent); }
+    .choice-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: normal;
+    }
 
     .shop-grid {
       display: grid;
@@ -189,15 +223,43 @@
     }
     .shop-item small { color: var(--muted); display: block; line-height: 1.35; }
 
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .list-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .mini-card {
+      background: #1e293b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .mini-card.wc { border-left-color: var(--blue); }
+    .mini-card.wc-champ { border-left-color: var(--gold); background: rgba(234, 179, 8, 0.1); }
+
     .log-box {
       background: #070b14;
       padding: 14px;
       border-radius: 10px;
-      height: 220px;
+      height: 200px;
       overflow-y: auto;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border: 1px solid #334155;
       line-height: 1.5;
+      margin-top: 8px;
     }
 
     .log-entry { margin-bottom: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
@@ -220,12 +282,13 @@
     }
     .tag.gold-tag { background: rgba(234, 179, 8, 0.18); color: var(--gold); border: 1px solid var(--gold); }
     .tag.blue-tag { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid var(--blue); }
+    .tag.purple-tag { background: rgba(192, 132, 252, 0.16); color: var(--purple); border: 1px solid var(--purple); }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>⚽ Carreira FC</h1>
-    <p class="subtitle">Construa sua lenda nos clubes e na seleção nacional</p>
+    <p class="subtitle">Tome decisões, conquiste prêmios individuais e faça história na Copa do Mundo</p>
 
     <!-- TELA DE CRIAÇÃO -->
     <div id="creation-screen">
@@ -233,7 +296,7 @@
       <div class="grid-form">
         <div>
           <label for="name">Nome do Jogador</label>
-          <input type="text" id="name" placeholder="Ex: Lucas Moura" maxlength="25" />
+          <input type="text" id="name" placeholder="Ex: Gabriel Martins" maxlength="25" />
         </div>
         <div>
           <label for="nationality">Nacionalidade</label>
@@ -282,7 +345,7 @@
     <!-- TELA PRINCIPAL -->
     <div id="game-screen" class="hidden">
       <div class="top-bar">
-        <span style="font-size: 0.85rem; color: var(--muted);" id="season-label">Temporada 1</span>
+        <span style="font-size: 0.9rem; color: var(--muted); font-weight: 600;" id="season-label">Ano 2027 • Temporada 1</span>
         <button class="btn-danger" onclick="resetCareer()">Nova Carreira</button>
       </div>
 
@@ -293,7 +356,8 @@
           <div id="club-info" style="margin-top: 6px; font-weight: bold; color: var(--accent);"></div>
           <div class="finance-bar">
             <span class="pill money" id="money-info">💰 € 0</span>
-            <span class="pill contract" id="contract-info">📄 Salário: € 0/ano</span>
+            <span class="pill contract" id="contract-info">📄 € 0/ano</span>
+            <span class="pill moral" id="moral-info">🔥 Moral: 75%</span>
           </div>
         </div>
         <div class="ovr-badge">
@@ -309,27 +373,45 @@
         <div class="stat-box"><span>Assistências</span><strong id="stat-assists">0</strong></div>
         <div class="stat-box"><span>Seleção (J)</span><strong id="stat-caps">0</strong></div>
         <div class="stat-box"><span>Títulos</span><strong id="stat-titles">0</strong></div>
-        <div class="stat-box"><span>Prêmios</span><strong id="stat-awards">0</strong></div>
+        <div class="stat-box"><span>Prêmios Ind.</span><strong id="stat-awards">0</strong></div>
       </div>
 
+      <!-- DESTAQUE DA ÚLTIMA TEMPORADA / CERIMÔNIA -->
+      <div class="highlight-box hidden" id="season-highlight"></div>
+
       <!-- DECISÕES -->
-      <div class="choice-box">
+      <div class="choice-box" id="choice-box">
         <h3 id="event-title">Decisão da Temporada</h3>
         <p id="event-desc" style="color: var(--muted); margin-bottom: 8px;"></p>
         <div class="choices-list" id="choices-container"></div>
       </div>
 
-      <!-- STAFF & MELHORIAS -->
-      <div class="shop-box">
-        <h3 style="margin-bottom: 4px;">💼 Investir na Carreira (Staff & Estrutura)</h3>
-        <small style="color: var(--muted);">Use seu dinheiro para contratar profissionais que aceleram sua evolução e aumentam seus salários.</small>
-        <div class="shop-grid" id="shop-container"></div>
+      <!-- COPAS DO MUNDO & PRÊMIOS INDIVIDUAIS -->
+      <div class="two-col">
+        <div class="history-panel" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 2px;">🌍 Copas & Seleção (<span id="wc-count">0</span>)</h3>
+          <small style="color: var(--muted);">Participações em Copa do Mundo e Copa Continental</small>
+          <div class="list-cards" id="worldcups-container"></div>
+        </div>
+
+        <div class="history-panel" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 2px;">⭐ Prêmios Individuais (<span id="aw-count">0</span>)</h3>
+          <small style="color: var(--muted);">Troféus individuais conquistados na carreira</small>
+          <div class="list-cards" id="awards-container"></div>
+        </div>
       </div>
 
-      <!-- TROFÉUS -->
-      <div style="margin-bottom: 16px;">
-        <strong>🏆 Sala de Troféus & Prêmios:</strong>
+      <!-- TÍTULOS COLETIVOS -->
+      <div class="history-panel">
+        <strong>🏆 Títulos Coletivos Conquistados:</strong>
         <div class="trophies-list" id="trophies-container"></div>
+      </div>
+
+      <!-- STAFF & MELHORIAS -->
+      <div class="shop-box">
+        <h3 style="margin-bottom: 4px;">💼 Staff & Estrutura Pessoal</h3>
+        <small style="color: var(--muted);">Invista seu dinheiro para evoluir mais rápido, evitar lesões e negociar contratos maiores.</small>
+        <div class="shop-grid" id="shop-container"></div>
       </div>
 
       <!-- HISTÓRICO -->
@@ -341,13 +423,26 @@
     <div id="summary-screen" class="hidden">
       <h2>🏟️ Fim de Carreira - Hall da Fama</h2>
       <p id="summary-text" style="line-height: 1.7;"></p>
-      <div id="summary-trophies" class="trophies-list" style="margin-bottom: 22px;"></div>
+      <div class="two-col" style="margin-top: 16px;">
+        <div class="history-panel" style="margin-bottom: 0;">
+          <h3>🌍 Copas Disputadas</h3>
+          <div class="list-cards" id="summary-worldcups"></div>
+        </div>
+        <div class="history-panel" style="margin-bottom: 0;">
+          <h3>⭐ Prêmios Individuais</h3>
+          <div class="list-cards" id="summary-awards"></div>
+        </div>
+      </div>
+      <div style="margin: 16px 0;">
+        <strong>🏆 Títulos Coletivos:</strong>
+        <div id="summary-trophies" class="trophies-list"></div>
+      </div>
       <button onclick="resetCareer(true)">Começar Nova Carreira</button>
     </div>
   </div>
 
   <script>
-    const SAVE_KEY = "carreira_fc_save_v2";
+    const SAVE_KEY = "carreira_fc_save_v3";
 
     const clubsByTier = {
       1: ["Atlético da Base", "Real Esperança", "FC União", "Horizonte EC", "Juventude FC"],
@@ -357,35 +452,35 @@
     };
 
     const nationConfig = {
-      "Brasil":     { req: 80, cont: "Copa América", power: 0.92 },
-      "Argentina":  { req: 80, cont: "Copa América", power: 0.90 },
-      "França":     { req: 80, cont: "Eurocopa", power: 0.92 },
-      "Inglaterra": { req: 79, cont: "Eurocopa", power: 0.86 },
-      "Espanha":    { req: 79, cont: "Eurocopa", power: 0.88 },
-      "Alemanha":   { req: 79, cont: "Eurocopa", power: 0.86 },
-      "Portugal":   { req: 77, cont: "Eurocopa", power: 0.83 },
-      "Itália":     { req: 77, cont: "Eurocopa", power: 0.82 },
-      "Marrocos":   { req: 73, cont: "Copa Africana", power: 0.72 },
-      "Japão":      { req: 72, cont: "Copa da Ásia", power: 0.70 }
+      "Brasil":     { req: 79, cont: "Copa América", power: 0.92 },
+      "Argentina":  { req: 79, cont: "Copa América", power: 0.90 },
+      "França":     { req: 79, cont: "Eurocopa", power: 0.92 },
+      "Inglaterra": { req: 78, cont: "Eurocopa", power: 0.86 },
+      "Espanha":    { req: 78, cont: "Eurocopa", power: 0.88 },
+      "Alemanha":   { req: 78, cont: "Eurocopa", power: 0.86 },
+      "Portugal":   { req: 76, cont: "Eurocopa", power: 0.84 },
+      "Itália":     { req: 76, cont: "Eurocopa", power: 0.82 },
+      "Marrocos":   { req: 72, cont: "Copa Africana", power: 0.72 },
+      "Japão":      { req: 71, cont: "Copa da Ásia", power: 0.70 }
     };
 
     const shopUpgrades = [
       {
         id: "trainer",
         name: "🏋️ Preparador Particular",
-        desc: "Aumenta o ganho de OVR nos treinos e desacelera a queda após os 31 anos.",
+        desc: "Aumenta ganho de OVR em treinos e protege atributos após os 31 anos.",
         costs: [40000, 350000, 1800000]
       },
       {
         id: "agent",
         name: "🤝 Empresário de Elite",
-        desc: "Aumenta salários em renovações (+25% por nível) e atrai clubes maiores.",
+        desc: "Aumenta salários (+25%/nível) e facilita propostas de clubes maiores.",
         costs: [50000, 400000, 2000000]
       },
       {
         id: "clinic",
         name: "🩺 Fisioterapia & Nutrição",
-        desc: "Reduz drasticamente risco de lesões e melhora consistência na temporada.",
+        desc: "Reduz risco de lesões e melhora consistência em gols/assistências.",
         costs: [35000, 300000, 1500000]
       }
     ];
@@ -417,7 +512,7 @@
 
     function addLog(html) {
       state.logs.unshift(html);
-      if (state.logs.length > 60) state.logs.pop();
+      if (state.logs.length > 70) state.logs.pop();
     }
 
     function saveGame() {
@@ -461,8 +556,11 @@
 
       state = {
         season: 1,
-        step: 0, // 0 = Pré-temporada, 1 = Evento/Contrato
+        year: 2027,
+        step: 0, // 0 = Pré-temporada, 1 = Decisão da temporada, 2 = Decisão da Copa (se convocado)
         retired: false,
+        lastHighlight: null,
+        seasonBonusPerf: 0,
         logs: [],
         player: {
           name: rawName,
@@ -483,13 +581,15 @@
           assists: 0,
           caps: 0,
           intlGoals: 0,
+          intlAssists: 0,
           titles: {},
-          awards: {},
+          awardHistory: [],
+          worldCups: [],
           upgrades: { trainer: 0, agent: 0, clinic: 0 }
         }
       };
 
-      addLog(`<span class="good">${escapeHtml(rawName)}</span> (#${number}) assinou seu primeiro contrato com o <strong>${startClub}</strong> (${formatMoney(state.player.salary)}/ano).`);
+      addLog(`<span class="good">${escapeHtml(rawName)}</span> (#${number}) assinou seu primeiro contrato profissional com o <strong>${startClub}</strong>.`);
       document.getElementById("creation-screen").classList.add("hidden");
       document.getElementById("game-screen").classList.remove("hidden");
       saveGame();
@@ -506,19 +606,30 @@
 
       state.player.money -= cost;
       state.player.upgrades[id] += 1;
-      addLog(`💼 Você investiu ${formatMoney(cost)} em <strong>${up.name} (Nível ${level + 1})</strong>!`);
+      addLog(`💼 Investimento: <strong>${up.name} (Nível ${level + 1})</strong> contratado por ${formatMoney(cost)}.`);
       saveGame();
       updateUI();
     }
 
+    function getTournamentInfo(year, nationality) {
+      if (year >= 2030 && year % 4 === 2) {
+        return { isTourney: true, isWC: true, name: "Copa do Mundo" };
+      }
+      if (year >= 2028 && year % 4 === 0) {
+        return { isTourney: true, isWC: false, name: nationConfig[nationality].cont };
+      }
+      return { isTourney: false, isWC: false, name: null };
+    }
+
     function updateUI() {
       const p = state.player;
-      document.getElementById("season-label").textContent = `Temporada ${state.season} • ${p.age} anos`;
+      document.getElementById("season-label").textContent = `Ano ${state.year} • Temporada ${state.season} • ${p.age} anos`;
       document.getElementById("player-title").textContent = `${p.name} #${p.number}`;
       document.getElementById("player-info").textContent = `${p.nationality} • ${p.position} • Pé ${p.foot}`;
-      document.getElementById("club-info").textContent = `Clube: ${p.club} (Divisão/Nível ${p.tier}/4)`;
+      document.getElementById("club-info").textContent = `Clube: ${p.club} (Nível ${p.tier}/4)`;
       document.getElementById("money-info").textContent = `💰 Saldo: ${formatMoney(p.money)}`;
-      document.getElementById("contract-info").textContent = `📄 ${formatMoney(p.salary)}/ano • ${p.contractYears} ano(s) restante(s)`;
+      document.getElementById("contract-info").textContent = `📄 ${formatMoney(p.salary)}/ano (${p.contractYears} ano(s))`;
+      document.getElementById("moral-info").textContent = `🔥 Moral: ${p.morale}%`;
       document.getElementById("player-ovr").textContent = p.ovr;
 
       document.getElementById("stat-age").textContent = p.age;
@@ -528,9 +639,72 @@
       document.getElementById("stat-caps").textContent = p.caps;
 
       const totalTitles = Object.values(p.titles).reduce((a, b) => a + b, 0);
-      const totalAwards = Object.values(p.awards).reduce((a, b) => a + b, 0);
       document.getElementById("stat-titles").textContent = totalTitles;
-      document.getElementById("stat-awards").textContent = totalAwards;
+      document.getElementById("stat-awards").textContent = p.awardHistory.length;
+
+      // Destaque da última temporada
+      const hlBox = document.getElementById("season-highlight");
+      if (state.lastHighlight) {
+        const h = state.lastHighlight;
+        hlBox.classList.remove("hidden");
+        let itemsHtml = "";
+        h.titles.forEach(t => itemsHtml += `<span class="tag gold-tag">🏆 ${t}</span>`);
+        h.awards.forEach(a => itemsHtml += `<span class="tag purple-tag">⭐ ${a}</span>`);
+        if (h.wcSummary) {
+          itemsHtml += `<span class="tag blue-tag">🌍 ${h.wcSummary}</span>`;
+        }
+        hlBox.innerHTML = `
+          <h3>🏅 Resumo da Temporada ${h.year} (${h.club})</h3>
+          <div style="font-size: 0.92rem; line-height: 1.5;">
+            Números no ano: <strong>${h.games} jogos</strong> • <strong>${h.goals} gols</strong> • <strong>${h.assists} assistências</strong>
+          </div>
+          <div class="highlight-items">
+            ${itemsHtml || '<span style="color: var(--muted); font-size: 0.85rem;">Temporada sólida sem troféus ou prêmios extras.</span>'}
+          </div>
+        `;
+      } else {
+        hlBox.classList.add("hidden");
+      }
+
+      // Copas do Mundo & Seleção
+      document.getElementById("wc-count").textContent = p.worldCups.length;
+      const wcEl = document.getElementById("worldcups-container");
+      if (p.worldCups.length === 0) {
+        wcEl.innerHTML = `<span style="color: var(--muted); font-size: 0.86rem;">Nenhuma participação em Copa ainda (próximos ciclos: Copa Continental em 2028 e Copa do Mundo em 2030).</span>`;
+      } else {
+        wcEl.innerHTML = p.worldCups.slice().reverse().map(w => `
+          <div class="mini-card ${w.champion ? 'wc-champ' : 'wc'}">
+            <strong>${w.tourney} ${w.year}</strong> (${w.age} anos) — <span class="${w.champion ? 'gold' : 'intl'}">${w.result}</span><br>
+            <span style="color: var(--muted);">${w.games} jogos • ${w.goals} gols • ${w.assists} assistências${w.award ? ` • ⭐ ${w.award}` : ''}</span>
+          </div>
+        `).join("");
+      }
+
+      // Galeria de Prêmios Individuais
+      document.getElementById("aw-count").textContent = p.awardHistory.length;
+      const awEl = document.getElementById("awards-container");
+      if (p.awardHistory.length === 0) {
+        awEl.innerHTML = `<span style="color: var(--muted); font-size: 0.86rem;">Nenhum prêmio individual conquistado ainda.</span>`;
+      } else {
+        awEl.innerHTML = p.awardHistory.slice().reverse().map(a => `
+          <div class="mini-card">
+            <strong>⭐ ${a.name}</strong> (${a.year} • ${a.age} anos)<br>
+            <span style="color: var(--muted);">${a.club} — ${a.detail}</span>
+          </div>
+        `).join("");
+      }
+
+      // Títulos Coletivos
+      const trophiesEl = document.getElementById("trophies-container");
+      trophiesEl.innerHTML = "";
+      if (totalTitles === 0) {
+        trophiesEl.innerHTML = `<span style="color: var(--muted); font-size: 0.88rem;">Nenhum título coletivo conquistado ainda.</span>`;
+      } else {
+        for (const [k, v] of Object.entries(p.titles)) {
+          const isIntl = k.includes("Copa") || k.includes("Eurocopa");
+          trophiesEl.innerHTML += `<span class="tag ${isIntl ? 'blue-tag' : 'gold-tag'}">🏆 ${k} (${v}x)</span>`;
+        }
+      }
 
       // Loja
       const shopEl = document.getElementById("shop-container");
@@ -552,24 +726,8 @@
         shopEl.appendChild(div);
       });
 
-      // Troféus
-      const trophiesEl = document.getElementById("trophies-container");
-      trophiesEl.innerHTML = "";
-      if (totalTitles === 0 && totalAwards === 0) {
-        trophiesEl.innerHTML = `<span style="color: var(--muted); font-size: 0.9rem;">Nenhum título conquistado ainda.</span>`;
-      } else {
-        for (const [k, v] of Object.entries(p.titles)) {
-          const isIntl = k.includes("Copa do Mundo") || k.includes("Copa ") || k.includes("Eurocopa");
-          trophiesEl.innerHTML += `<span class="tag ${isIntl ? 'blue-tag' : 'gold-tag'}">🏆 ${k} (${v}x)</span>`;
-        }
-        for (const [k, v] of Object.entries(p.awards)) {
-          trophiesEl.innerHTML += `<span class="tag">⭐ ${k} (${v}x)</span>`;
-        }
-      }
-
       // Log
-      const logEl = document.getElementById("career-log");
-      logEl.innerHTML = state.logs.map(l => `<div class="log-entry">${l}</div>`).join("");
+      document.getElementById("career-log").innerHTML = state.logs.map(l => `<div class="log-entry">${l}</div>`).join("");
     }
 
     function renderEvent() {
@@ -579,143 +737,201 @@
         return;
       }
 
+      const choiceBox = document.getElementById("choice-box");
       const container = document.getElementById("choices-container");
       const title = document.getElementById("event-title");
       const desc = document.getElementById("event-desc");
       container.innerHTML = "";
+      choiceBox.classList.remove("intl-mode");
 
       if (state.step === 0) {
-        title.textContent = `Pré-Temporada ${state.season} - Foco de Treinamento`;
-        desc.textContent = "Defina sua rotina antes do início das competições:";
+        title.textContent = `Pré-Temporada ${state.year} (${p.age} anos) - Escolha seu foco`;
+        desc.textContent = "Como você vai se preparar antes dos campeonatos começarem?";
 
         const trainerBonus = p.upgrades.trainer;
         const options = [
           {
-            text: `🏋️ Treino intenso físico e técnico (+Evolução${trainerBonus > 0 ? ` + Bônus Staff` : ""})`,
+            text: "🏋️ Treino físico e técnico intenso",
+            hint: `Impacto: +OVR garantido${trainerBonus > 0 ? ' (com bônus do Preparador)' : ''}, leve queda na moral se exagerar.`,
             action: () => {
               let gain = p.age < 24 ? rand(2, 4) : (p.age < 30 ? rand(1, 2) : 0);
               if (trainerBonus > 0 && p.age < 32) gain += rand(0, trainerBonus);
               p.ovr = Math.min(99, p.ovr + gain);
-              addLog(`Você deu o máximo na pré-temporada! Overall +${gain} (agora ${p.ovr}).`);
+              state.seasonBonusPerf = 0.03;
+              addLog(`Pré-temporada forte! Overall +${gain} (agora ${p.ovr}).`);
             }
           },
           {
-            text: `🎯 Treino específico de ${p.position} (+Moral e eficiência em campo)`,
+            text: `🎯 Treino tático e bola parada para ${p.position}`,
+            hint: "Impacto: +OVR moderado, +Moral e mais gols/assistências na temporada.",
             action: () => {
               let gain = p.age < 26 ? rand(1, 3) : 1;
               if (trainerBonus >= 2) gain += 1;
               p.ovr = Math.min(99, p.ovr + gain);
-              p.morale = Math.min(100, p.morale + 12);
-              addLog(`Treino tático focado! Overall +${gain} e moral nas alturas.`);
+              p.morale = Math.min(100, p.morale + 10);
+              state.seasonBonusPerf = 0.10;
+              addLog(`Foco tático na posição de ${p.position}! +${gain} OVR e confiança em alta.`);
             }
           },
           {
-            text: "🎉 Aproveitar a vida noturna e treinar o mínimo (Risco de regressão)",
+            text: "🎉 Vida noturna, eventos VIP e treinos leves",
+            hint: "Impacto: +Moral imediata ou risco alto de perder OVR e espaço no time.",
             action: () => {
               if (Math.random() < 0.65) {
                 const drop = rand(1, 3);
                 p.ovr = Math.max(55, p.ovr - drop);
-                p.morale = Math.max(30, p.morale - 15);
-                addLog(`<span class="bad">Excesso de festas cobrou seu preço: -${drop} OVR.</span>`);
+                p.morale = Math.max(25, p.morale - 15);
+                state.seasonBonusPerf = -0.10;
+                addLog(`<span class="bad">Excesso de festas cobrou caro: -${drop} OVR e técnico irritado.</span>`);
               } else {
-                p.morale = Math.min(100, p.morale + 5);
-                addLog("Você relaxou na folga e voltou leve sem perder rendimento.");
+                p.morale = Math.min(100, p.morale + 12);
+                state.seasonBonusPerf = 0;
+                addLog("Você aproveitou as folgas, manteve a forma e voltou leve!");
               }
             }
           }
         ];
 
-        options.forEach(opt => {
-          const btn = document.createElement("button");
-          btn.className = "choice-btn";
-          btn.textContent = opt.text;
-          btn.onclick = () => {
-            opt.action();
-            state.step = 1;
-            saveGame();
-            updateUI();
-            renderEvent();
-          };
-          container.appendChild(btn);
+        renderButtons(options, opt => {
+          opt.action();
+          state.step = 1;
+          saveGame();
+          updateUI();
+          renderEvent();
         });
-      } else {
-        // Evento de contrato se contrato acabou, ou evento dinâmico
+      } else if (state.step === 1) {
         let ev;
         if (p.contractYears <= 0) {
           ev = getContractEvent();
           title.textContent = `📝 Fim de Contrato no ${p.club}`;
         } else {
           ev = getDynamicEvent();
-          title.textContent = `⚡ Decisão da Temporada`;
+          title.textContent = ev.title;
         }
-
         desc.textContent = ev.desc;
-        ev.choices.forEach(c => {
-          const btn = document.createElement("button");
-          btn.className = "choice-btn";
-          btn.textContent = c.text;
-          btn.onclick = () => {
-            c.effect();
-            simulateSeason();
+
+        renderButtons(ev.choices, c => {
+          c.effect();
+          const tInfo = getTournamentInfo(state.year, p.nationality);
+          const nation = nationConfig[p.nationality];
+
+          if (tInfo.isTourney && p.ovr >= nation.req) {
+            state.step = 2;
+            saveGame();
+            updateUI();
+            renderEvent();
+          } else {
+            if (tInfo.isTourney && p.ovr < nation.req) {
+              addLog(`🌍 Ano de ${tInfo.name} (${state.year}): seu OVR (${p.ovr}) ficou abaixo do exigido (${nation.req}) pela seleção de ${p.nationality}.`);
+            }
+            simulateSeason(0);
             state.step = 0;
             saveGame();
             updateUI();
             renderEvent();
-          };
-          container.appendChild(btn);
+          }
         });
 
         if (p.age >= 32) {
           const retBtn = document.createElement("button");
           retBtn.className = "choice-btn";
           retBtn.style.borderColor = "#ef4444";
-          retBtn.textContent = "🥾 Anunciar aposentadoria imediata e encerrar carreira";
+          retBtn.innerHTML = `<span>🥾 Pendurar as chuteiras e encerrar carreira</span><span class="choice-hint">Finaliza o jogo agora e abre seu Hall da Fama.</span>`;
           retBtn.onclick = retire;
           container.appendChild(retBtn);
         }
+      } else if (state.step === 2) {
+        // DECISÃO NA COPA DO MUNDO / CONTINENTAL
+        choiceBox.classList.add("intl-mode");
+        const tInfo = getTournamentInfo(state.year, p.nationality);
+        title.textContent = `🌍 Convocado para a ${tInfo.name} ${state.year}!`;
+        desc.textContent = `O treinador de ${p.nationality} chamou você! Qual será sua postura durante o torneio decisivo?`;
+
+        const wcOptions = [
+          {
+            text: "🔥 Chamar a responsabilidade e pedir para bater os pênaltis decisivos",
+            hint: "Impacto: Grande chance de brilhar, fazer mais gols e ganhar Craque da Copa (risco de pressão).",
+            action: () => simulateSeason(0.18, "protagonist")
+          },
+          {
+            text: "🧠 Seguir o plano tático do treinador e jogar pelo coletivo",
+            hint: "Impacto: Aumenta a chance da seleção avançar longe ou conquistar o título.",
+            action: () => simulateSeason(0.12, "team")
+          },
+          {
+            text: "🎙️ Dar entrevista polêmica prometendo o título antes das oitavas",
+            hint: "Impacto: Tudo ou nada — ou vira lenda (+OVR e bônus), ou a pressão atrapalha.",
+            action: () => {
+              if (Math.random() < 0.52) {
+                p.ovr = Math.min(99, p.ovr + 1);
+                addLog(`<span class="intl">Sua confiança incendiou o vestiário da ${p.nationality}! (+1 OVR)</span>`);
+                simulateSeason(0.22, "protagonist");
+              } else {
+                p.morale = Math.max(30, p.morale - 15);
+                addLog(`<span class="bad">A declaração virou pressão extra na imprensa durante a ${tInfo.name}.</span>`);
+                simulateSeason(-0.08, "normal");
+              }
+            }
+          }
+        ];
+
+        renderButtons(wcOptions, opt => {
+          opt.action();
+          state.step = 0;
+          saveGame();
+          updateUI();
+          renderEvent();
+        });
       }
+    }
+
+    function renderButtons(list, onClick) {
+      const container = document.getElementById("choices-container");
+      list.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span>${item.text}</span>${item.hint ? `<span class="choice-hint">${item.hint}</span>` : ""}`;
+        btn.onclick = () => onClick(item);
+        container.appendChild(btn);
+      });
     }
 
     function getContractEvent() {
       const p = state.player;
       const newSalary = calculateSalary(p.tier, p.ovr, p.upgrades.agent);
-      const choices = [
-        {
-          text: `✍️ Renovar com o ${p.club} por 3 anos (${formatMoney(newSalary)}/ano)`,
-          effect: () => {
-            p.salary = newSalary;
-            p.contractYears = 3;
-            p.morale += 8;
-            addLog(`<span class="good">Contrato renovado com o ${p.club} por 3 anos (${formatMoney(newSalary)}/ano)!</span>`);
-          }
-        }
-      ];
-
-      // Pode atrair clube maior ou do mesmo nível
       const agentBoost = p.upgrades.agent * 2;
       let targetTier = p.tier;
-      if (p.tier < 4 && p.ovr + agentBoost >= 67 + p.tier * 6) {
-        targetTier = p.tier + 1;
-      }
+      if (p.tier < 4 && p.ovr + agentBoost >= 67 + p.tier * 6) targetTier = p.tier + 1;
 
       const candidates = clubsByTier[targetTier].filter(c => c !== p.club);
       const newClub = candidates[rand(0, candidates.length - 1)];
       const offerSalary = calculateSalary(targetTier, p.ovr, p.upgrades.agent);
 
-      choices.push({
-        text: `✈️ Assinar como agente livre com o ${newClub} (Nível ${targetTier}) por 3 anos (${formatMoney(offerSalary)}/ano)`,
-        effect: () => {
-          p.tier = targetTier;
-          p.club = newClub;
-          p.salary = offerSalary;
-          p.contractYears = 3;
-          addLog(`<span class="good">NOVO CLUBE: Você assinou sem custos com o ${newClub} (${formatMoney(offerSalary)}/ano)!</span>`);
-        }
-      });
-
       return {
-        desc: `Seu contrato com o ${p.club} terminou. Escolha seu próximo passo:`,
-        choices
+        desc: `Seu contrato com o ${p.club} acabou. Decida seu futuro:`,
+        choices: [
+          {
+            text: `✍️ Renovar com o ${p.club} por 3 anos`,
+            hint: `Salário: ${formatMoney(newSalary)}/ano • +Moral com a torcida.`,
+            effect: () => {
+              p.salary = newSalary;
+              p.contractYears = 3;
+              p.morale = Math.min(100, p.morale + 10);
+              addLog(`<span class="good">Renovação assinada com o ${p.club} (${formatMoney(newSalary)}/ano).</span>`);
+            }
+          },
+          {
+            text: `✈️ Transferir-se sem custos para o ${newClub} (Nível ${targetTier})`,
+            hint: `Salário: ${formatMoney(offerSalary)}/ano • Novo desafio na carreira.`,
+            effect: () => {
+              p.tier = targetTier;
+              p.club = newClub;
+              p.salary = offerSalary;
+              p.contractYears = 3;
+              addLog(`<span class="good">NOVO CLUBE: Você assinou com o ${newClub} (${formatMoney(offerSalary)}/ano)!</span>`);
+            }
+          }
+        ]
       };
     }
 
@@ -724,76 +940,150 @@
       const events = [];
       const agentBoost = p.upgrades.agent * 2;
 
+      // 1. Proposta de transferência
       if (p.tier < 4 && p.ovr + agentBoost >= 68 + p.tier * 6) {
         const nextTier = p.tier + 1;
         const target = clubsByTier[nextTier][rand(0, clubsByTier[nextTier].length - 1)];
         const newSal = calculateSalary(nextTier, p.ovr, p.upgrades.agent);
         events.push({
-          desc: `O ${target} (Nível ${nextTier}) quer pagar sua multa e oferece ${formatMoney(newSal)}/ano!`,
+          title: `✈️ Proposta do ${target}!`,
+          desc: `O ${target} (Nível ${nextTier}) quer contratar você agora pagando ${formatMoney(newSal)}/ano.`,
           choices: [
             {
-              text: `✈️ Aceitar transferência para o ${target}`,
+              text: `Aceitar transferência para o ${target}`,
+              hint: `Sobe para Nível ${nextTier}, salário de ${formatMoney(newSal)}/ano e +1 OVR.`,
               effect: () => {
                 p.tier = nextTier;
                 p.club = target;
                 p.salary = newSal;
                 p.contractYears = 3;
                 p.ovr = Math.min(99, p.ovr + 1);
-                addLog(`<span class="good">TRANSFERÊNCIA: Você agora joga no ${target} ganhando ${formatMoney(newSal)}/ano!</span>`);
+                addLog(`<span class="good">TRANSFERÊNCIA: Você agora joga no ${target}!</span>`);
               }
             },
             {
-              text: `🛡️ Recusar e pedir um bônus de fidelidade ao ${p.club}`,
+              text: `Recusar e exigir bônus de permanência no ${p.club}`,
+              hint: `Recebe bônus em dinheiro e mantém moral alta.`,
               effect: () => {
                 const bonus = Math.round(p.salary * 0.25);
                 p.money += bonus;
-                p.morale += 10;
-                addLog(`Você ficou no ${p.club} e recebeu ${formatMoney(bonus)} de bônus!`);
+                p.morale = Math.min(100, p.morale + 10);
+                addLog(`Você recusou o ${target}, ficou no ${p.club} e ganhou ${formatMoney(bonus)} de bônus!`);
               }
             }
           ]
         });
       }
 
+      // 2. Clássico decisivo / Cobrança de pênalti
       events.push({
-        desc: "Você sentiu dores musculares na reta final dos campeonatos.",
+        title: "⚡ Minutos Finais no Clássico",
+        desc: "Pênalti aos 44 do 2º tempo contra o maior rival! O estádio está pegando fogo.",
         choices: [
           {
-            text: "🏥 Fazer recuperação completa e poupar o físico",
-            effect: () => addLog("Você tratou a fadiga muscular com segurança.")
+            text: "🎯 Pegar a bola e bater o pênalti",
+            hint: "Se converter: +1 OVR, +Moral e bônus de desempenho. Se perder: -Moral.",
+            effect: () => {
+              const chance = 0.55 + ((p.ovr - 60) * 0.008);
+              if (Math.random() < chance) {
+                p.ovr = Math.min(99, p.ovr + 1);
+                p.morale = Math.min(100, p.morale + 15);
+                state.seasonBonusPerf += 0.06;
+                addLog(`<span class="good">GOL NO CLÁSSICO! Você converteu a cobrança decisiva (+1 OVR).</span>`);
+              } else {
+                p.morale = Math.max(25, p.morale - 15);
+                addLog(`<span class="bad">O goleiro pegou seu pênalti no clássico! Pressão da torcida.</span>`);
+              }
+            }
           },
           {
-            text: "💉 Jogar no sacrifício para ser decisivo",
+            text: "🤝 Deixar o batedor oficial cobrar e orientar o time",
+            hint: "Seguro: mantém moral estável sem risco de desgaste.",
             effect: () => {
-              const injuryChance = Math.max(0.12, 0.45 - p.upgrades.clinic * 0.12);
+              p.morale = Math.min(100, p.morale + 5);
+              addLog("Você agiu com frieza no clássico e manteve o grupo unido.");
+            }
+          }
+        ]
+      });
+
+      // 3. Disputa tática / Posição
+      events.push({
+        title: "📋 Pedido Tático do Treinador",
+        desc: `O técnico pediu para você ajudar mais na marcação e sacrificar um pouco sua liberdade como ${p.position}.`,
+        choices: [
+          {
+            text: "🛡️ Aceitar o papel tático pelo bem da equipe",
+            hint: "+Moral e maior chance de título coletivo, leve redução em estatísticas individuais.",
+            effect: () => {
+              p.morale = Math.min(100, p.morale + 12);
+              state.seasonBonusPerf -= 0.03;
+              addLog("Você ganhou a confiança total do treinador pela entrega tática.");
+            }
+          },
+          {
+            text: "⚡ Pedir liberdade total para atacar e decidir jogos",
+            hint: "+Gols/Assistências na temporada, mas exige desempenho alto.",
+            effect: () => {
+              state.seasonBonusPerf += 0.09;
+              addLog("Você convenceu o técnico a jogar livre para criar e finalizar!");
+            }
+          }
+        ]
+      });
+
+      // 4. Lesão / Recuperação
+      events.push({
+        title: "🩺 Desgaste Muscular",
+        desc: "Você sentiu dores musculares antes da fase decisiva dos campeonatos.",
+        choices: [
+          {
+            text: "🏥 Fazer tratamento conservador e descansar 3 semanas",
+            hint: "100% seguro, mas reduz um pouco o ritmo de jogos no ano.",
+            effect: () => {
+              state.seasonBonusPerf -= 0.04;
+              addLog("Você tratou a lesão com cautela e voltou 100% recuperado.");
+            }
+          },
+          {
+            text: "💉 Jogar no sacrifício para não perder a titularidade",
+            hint: "Risco de lesão (-2 OVR) ou virar ídolo (+1 OVR e +Moral).",
+            effect: () => {
+              const injuryChance = Math.max(0.10, 0.42 - p.upgrades.clinic * 0.11);
               if (Math.random() < injuryChance) {
                 p.ovr = Math.max(55, p.ovr - 2);
-                addLog(`<span class="bad">Lesão agravada! Você perdeu ritmo (-2 OVR).</span>`);
+                p.morale = Math.max(30, p.morale - 10);
+                addLog(`<span class="bad">Lesão agravou no sacrifício! (-2 OVR).</span>`);
               } else {
                 p.ovr = Math.min(99, p.ovr + 1);
-                addLog(`<span class="good">Raça pura! Você decidiu jogos no sacrifício (+1 OVR).</span>`);
+                p.morale = Math.min(100, p.morale + 12);
+                addLog(`<span class="good">Raça pura! Você jogou no sacrifício e brilhou (+1 OVR).</span>`);
               }
             }
           }
         ]
       });
 
+      // 5. Patrocínio / Foco
       events.push({
-        desc: "Uma grande marca esportiva ofereceu um contrato publicitário antes da temporada decisiva.",
+        title: "📸 Grande Contrato Publicitário",
+        desc: "Uma marca mundial ofereceu um patrocínio milionário antes dos playoffs.",
         choices: [
           {
-            text: "📸 Aceitar campanha e faturar alto (+Dinheiro, leve desgaste de foco)",
+            text: "💰 Aceitar campanha e gravar comerciais",
+            hint: "Rende bastante dinheiro extra, pequeno desgaste na preparação.",
             effect: () => {
-              const deal = 25000 * p.tier + (p.ovr * 800);
+              const deal = 25000 * p.tier + (p.ovr * 900);
               p.money += deal;
-              addLog(`Você fechou patrocínio e embolsou <span class="gold">${formatMoney(deal)}</span>!`);
+              addLog(`Você fechou patrocínio e ganhou <span class="gold">${formatMoney(deal)}</span>!`);
             }
           },
           {
-            text: "⚽ Recusar compromissos comerciais para focar 100% no futebol (+1 OVR)",
+            text: "⚽ Recusar e focar 100% no futebol",
+            hint: "+1 OVR pela dedicação exclusiva aos treinos.",
             effect: () => {
               p.ovr = Math.min(99, p.ovr + 1);
-              addLog("Foco total em campo! Seu desempenho subiu (+1 OVR).");
+              addLog("Foco absoluto dentro de campo! (+1 OVR).");
             }
           }
         ]
@@ -802,25 +1092,26 @@
       return events[rand(0, events.length - 1)];
     }
 
-    function simulateSeason() {
+    function simulateSeason(wcBonus = 0, wcStyle = "normal") {
       const p = state.player;
+      const yearTitles = [];
+      const yearAwards = [];
 
-      // Envelhecimento após 31 anos (mitigado por preparador e clínica)
       if (p.age >= 32) {
-        const protect = (p.upgrades.trainer + p.upgrades.clinic) >= 4 ? 0 : 1;
+        const protect = (p.upgrades.trainer + p.upgrades.clinic) >= 4 ? 1 : 0;
         const drop = Math.max(0, rand(1, 3) - protect);
         if (drop > 0) {
           p.ovr = Math.max(58, p.ovr - drop);
-          addLog(`Aos ${p.age} anos, o desgaste físico pesou (-${drop} OVR).`);
+          addLog(`Aos ${p.age} anos, a idade começou a cobrar (-${drop} OVR).`);
         }
       }
 
-      // Simulação de Clube
-      const games = rand(30, 50);
+      const games = rand(32, 50);
       const clinicBonus = p.upgrades.clinic * 0.03;
-      const perf = (p.ovr / 100) + (p.morale > 80 ? 0.08 : 0) + clinicBonus;
-      let goals = 0, assists = 0;
+      const moraleBonus = p.morale >= 80 ? 0.08 : (p.morale < 50 ? -0.08 : 0);
+      const perf = Math.max(0.45, (p.ovr / 100) + moraleBonus + clinicBonus + state.seasonBonusPerf);
 
+      let goals = 0, assists = 0;
       if (p.position === "Atacante") {
         goals = Math.round(games * (0.35 + Math.random() * 0.44) * perf);
         assists = Math.round(games * (0.09 + Math.random() * 0.16) * perf);
@@ -847,75 +1138,167 @@
       p.money += p.salary;
       p.contractYears = Math.max(0, p.contractYears - 1);
 
-      addLog(`📊 Temporada ${state.season} (${p.club}): <strong>${games} jogos, ${goals} gols, ${assists} assistências</strong>. Salário recebido: ${formatMoney(p.salary)}.`);
+      addLog(`📊 Temporada ${state.year} (${p.club}): <strong>${games} jogos, ${goals} gols, ${assists} assistências</strong>.`);
 
       // Títulos de Clube
-      const titleChance = (p.ovr - 55) * 0.012 + (p.tier * 0.055);
+      const titleChance = (p.ovr - 54) * 0.012 + (p.tier * 0.055) + (p.morale >= 85 ? 0.05 : 0);
       if (Math.random() < titleChance) {
         const league = p.tier >= 3 ? "Liga Nacional Principal" : "Campeonato Regional";
         p.titles[league] = (p.titles[league] || 0) + 1;
-        addLog(`<span class="gold">🏆 CAMPEÃO! Você levantou o troféu: ${league}!</span>`);
+        yearTitles.push(league);
+        addLog(`<span class="gold">🏆 CAMPEÃO! Título conquistado: ${league}!</span>`);
       }
 
       if (p.tier >= 3 && Math.random() < titleChance * 0.55) {
-        p.titles["Champions / Continental"] = (p.titles["Champions / Continental"] || 0) + 1;
-        addLog(`<span class="gold">🏆 HISTÓRICO! O ${p.club} conquistou a Champions / Continental!</span>`);
+        const contCup = "Champions / Continental";
+        p.titles[contCup] = (p.titles[contCup] || 0) + 1;
+        yearTitles.push(contCup);
+        addLog(`<span class="gold">🏆 GLÓRIA CONTINENTAL! O ${p.club} venceu a ${contCup}!</span>`);
       }
 
       // Prêmios Individuais
-      if (goals >= 26) {
-        p.awards["Artilheiro da Temporada"] = (p.awards["Artilheiro da Temporada"] || 0) + 1;
-        addLog(`<span class="gold">⭐ Prêmio Individual: Artilheiro (${goals} gols)!</span>`);
-      }
-      if (p.age <= 21 && p.ovr >= 78 && Math.random() < 0.55) {
-        p.awards["Golden Boy (Melhor Jovem)"] = (p.awards["Golden Boy (Melhor Jovem)"] || 0) + 1;
-        addLog(`<span class="gold">⭐ Prêmio Individual: Melhor Jogador Jovem!</span>`);
-      }
-      if (p.tier === 4 && p.ovr >= 89 && (goals + assists >= 28 || p.position === "Goleiro" || p.position === "Zagueiro") && Math.random() < 0.45) {
-        p.awards["Bola de Ouro"] = (p.awards["Bola de Ouro"] || 0) + 1;
-        addLog(`<span class="gold">🌟 LENDA! ${escapeHtml(p.name)} venceu a BOLA DE OURO!</span>`);
+      function grantAward(name, detail) {
+        p.awardHistory.push({ year: state.year, age: p.age, name, club: p.club, detail });
+        yearAwards.push(name);
+        addLog(`<span class="gold">⭐ PRÊMIO INDIVIDUAL: ${name} (${detail})!</span>`);
       }
 
-      // Seleção Nacional (Copa do Mundo a cada 4 anos, Copa Continental no ciclo intermediário)
-      simulateNationalTeam();
+      if (goals >= 26) {
+        grantAward("Artilheiro da Temporada", `${goals} gols marcados`);
+      }
+      if (assists >= 16) {
+        grantAward("Rei das Assistências", `${assists} assistências`);
+      }
+      if (p.position === "Goleiro" && p.ovr >= 82 && Math.random() < 0.45) {
+        grantAward("Luva de Ouro", `OVR ${p.ovr} e muralha no gol`);
+      }
+      if ((p.position === "Zagueiro" || p.position === "Volante") && p.ovr >= 83 && Math.random() < 0.42) {
+        grantAward("Melhor Defensor da Liga", `Temporada sólida (OVR ${p.ovr})`);
+      }
+      if (p.age <= 21 && p.ovr >= 77 && Math.random() < 0.55) {
+        grantAward("Golden Boy (Melhor Jovem)", `Destaque sub-21 (OVR ${p.ovr})`);
+      }
+      if (p.tier >= 3 && p.ovr >= 84 && (goals + assists >= 22 || p.position === "Goleiro" || p.position === "Zagueiro") && Math.random() < 0.4) {
+        grantAward("Melhor Jogador da Liga", `${goals}G ${assists}A • OVR ${p.ovr}`);
+      }
+      if (p.tier === 4 && p.ovr >= 89 && (goals + assists >= 28 || p.position === "Goleiro" || p.position === "Zagueiro") && Math.random() < 0.45) {
+        grantAward("Bola de Ouro", `Melhor jogador do mundo (${goals}G ${assists}A)`);
+      }
+
+      // Simulação de Copa do Mundo / Continental
+      let wcSummary = null;
+      const tInfo = getTournamentInfo(state.year, p.nationality);
+      const nation = nationConfig[p.nationality];
+
+      if (tInfo.isTourney && p.ovr >= nation.req) {
+        wcSummary = runInternationalTournament(tInfo.name, wcBonus, wcStyle, yearTitles, yearAwards);
+      } else if (tInfo.isTourney) {
+        wcSummary = `Não convocado para ${tInfo.name} ${state.year}`;
+      }
+
+      state.lastHighlight = {
+        year: state.year,
+        club: p.club,
+        games,
+        goals,
+        assists,
+        titles: yearTitles,
+        awards: yearAwards,
+        wcSummary
+      };
 
       p.age += 1;
       state.season += 1;
-      p.morale = 75;
+      state.year += 1;
+      state.seasonBonusPerf = 0;
+      p.morale = Math.min(85, Math.max(60, p.morale));
     }
 
-    function simulateNationalTeam() {
+    function runInternationalTournament(tourneyName, wcBonus, wcStyle, yearTitles, yearAwards) {
       const p = state.player;
       const nation = nationConfig[p.nationality];
 
-      const isWorldCup = state.season % 4 === 0;
-      const isContinental = state.season % 4 === 2;
+      const teamBoost = wcStyle === "team" ? 0.10 : 0;
+      const strength = nation.power * 0.45 + ((p.ovr - 70) * 0.015) + wcBonus + teamBoost;
+      const roll = Math.random() + (strength - 0.5);
 
-      if (!isWorldCup && !isContinental) return;
+      let stage = "Fase de Grupos";
+      let games = 3;
+      let champion = false;
 
-      const tourneyName = isWorldCup ? "Copa do Mundo" : nation.cont;
-
-      if (p.ovr >= nation.req) {
-        const intlGames = rand(4, 7);
-        const intlGoals = p.position === "Atacante" ? rand(1, 5) : (p.position === "Ponta" || p.position === "Meia" ? rand(0, 3) : 0);
-        const intlAssists = p.position === "Meia" || p.position === "Ponta" ? rand(1, 4) : rand(0, 1);
-
-        p.caps += intlGames;
-        p.games += intlGames;
-        p.goals += intlGoals;
-        p.intlGoals += intlGoals;
-        p.assists += intlAssists;
-
-        addLog(`<span class="intl">🌍 CONVOCAÇÃO (${p.nationality}): Você jogou a ${tourneyName}! (${intlGames} jogos, ${intlGoals} gols, ${intlAssists} assist.)</span>`);
-
-        const winChance = (nation.power * 0.22) + ((p.ovr - nation.req) * 0.015);
-        if (Math.random() < winChance) {
-          p.titles[tourneyName] = (p.titles[tourneyName] || 0) + 1;
-          addLog(`<span class="gold">🏆 CAMPEÃO PELA SELEÇÃO! A seleção (${p.nationality}) venceu a ${tourneyName}!</span>`);
-        }
-      } else {
-        addLog(`🌍 Ano de ${tourneyName}, mas seu OVR (${p.ovr}) ainda não alcançou o mínimo (${nation.req}) para a seleção de ${p.nationality}.`);
+      if (roll > 1.08) {
+        stage = "CAMPEÃO 🏆";
+        games = 7;
+        champion = true;
+      } else if (roll > 0.96) {
+        stage = "Vice-Campeão";
+        games = 7;
+      } else if (roll > 0.82) {
+        stage = "Semifinal";
+        games = 7;
+      } else if (roll > 0.65) {
+        stage = "Quartas de Final";
+        games = 5;
+      } else if (roll > 0.45) {
+        stage = "Oitavas de Final";
+        games = 4;
       }
+
+      const protBoost = wcStyle === "protagonist" ? 1.35 : 1.0;
+      let wcGoals = 0, wcAssists = 0;
+      if (p.position === "Atacante") {
+        wcGoals = Math.round(games * (0.4 + Math.random() * 0.45) * protBoost);
+        wcAssists = rand(0, 2);
+      } else if (p.position === "Ponta" || p.position === "Meia") {
+        wcGoals = Math.round(games * (0.18 + Math.random() * 0.25) * protBoost);
+        wcAssists = Math.round(games * (0.25 + Math.random() * 0.25));
+      } else if (p.position === "Volante" || p.position === "Zagueiro") {
+        wcGoals = rand(0, 1);
+        wcAssists = rand(0, 2);
+      }
+
+      p.caps += games;
+      p.games += games;
+      p.goals += wcGoals;
+      p.intlGoals += wcGoals;
+      p.assists += wcAssists;
+      p.intlAssists += wcAssists;
+
+      let wcAward = null;
+      if (wcGoals >= 5 || (champion && (wcGoals + wcAssists >= 4 || p.ovr >= 88) && Math.random() < 0.55)) {
+        wcAward = `Craque da ${tourneyName}`;
+        p.awardHistory.push({
+          year: state.year,
+          age: p.age,
+          name: wcAward,
+          club: `Seleção (${p.nationality})`,
+          detail: `${wcGoals}G ${wcAssists}A • ${stage}`
+        });
+        yearAwards.push(wcAward);
+        addLog(`<span class="gold">🌟 PRÊMIO DA COPA: Você foi eleito o ${wcAward} ${state.year}!</span>`);
+      }
+
+      if (champion) {
+        p.titles[tourneyName] = (p.titles[tourneyName] || 0) + 1;
+        yearTitles.push(`${tourneyName} ${state.year}`);
+        addLog(`<span class="gold">🏆 CAMPEÃO COM A SELEÇÃO! ${p.nationality} venceu a ${tourneyName} ${state.year}! (${wcGoals}G ${wcAssists}A)</span>`);
+      } else {
+        addLog(`<span class="intl">🌍 ${tourneyName} ${state.year} (${p.nationality}): ${stage} (${games}J, ${wcGoals}G, ${wcAssists}A).</span>`);
+      }
+
+      p.worldCups.push({
+        year: state.year,
+        age: p.age,
+        tourney: tourneyName,
+        result: stage,
+        champion,
+        games,
+        goals: wcGoals,
+        assists: wcAssists,
+        award: wcAward
+      });
+
+      return `${tourneyName} ${state.year}: ${stage} (${wcGoals}G ${wcAssists}A)`;
     }
 
     function retire() {
@@ -931,26 +1314,32 @@
       document.getElementById("summary-screen").classList.remove("hidden");
 
       const totalTitles = Object.values(p.titles).reduce((a, b) => a + b, 0);
-      const totalAwards = Object.values(p.awards).reduce((a, b) => a + b, 0);
 
       document.getElementById("summary-text").innerHTML = `
-        Aos <strong>${p.age} anos</strong>, <strong>${escapeHtml(p.name)}</strong> (#${p.number}, ${p.nationality}) encerrou sua carreira no <strong>${p.club}</strong>.<br><br>
-        <strong>Resumo Histórico:</strong><br>
-        • Posição: ${p.position} (Pé ${p.foot}) • Overall Máximo/Final: ${p.ovr}<br>
+        Em <strong>${state.year}</strong>, aos <strong>${p.age} anos</strong>, <strong>${escapeHtml(p.name)}</strong> (#${p.number}, ${p.nationality}) encerrou sua trajetória no <strong>${p.club}</strong>.<br><br>
+        <strong>Estatísticas Totais da Carreira:</strong><br>
+        • Posição: ${p.position} (Pé ${p.foot}) • Overall Final: ${p.ovr}<br>
         • Jogos totais: <strong>${p.games}</strong> (${p.caps} pela Seleção)<br>
         • Gols totais: <strong>${p.goals}</strong> (${p.intlGoals} pela Seleção)<br>
-        • Assistências totais: <strong>${p.assists}</strong><br>
+        • Assistências totais: <strong>${p.assists}</strong> (${p.intlAssists} pela Seleção)<br>
         • Patrimônio acumulado: <strong>${formatMoney(p.money)}</strong><br>
-        • Títulos conquistados: <strong>${totalTitles}</strong> • Prêmios Individuais: <strong>${totalAwards}</strong>
+        • Títulos coletivos: <strong>${totalTitles}</strong> • Prêmios individuais: <strong>${p.awardHistory.length}</strong>
       `;
+
+      const wcSum = document.getElementById("summary-worldcups");
+      wcSum.innerHTML = p.worldCups.length
+        ? p.worldCups.map(w => `<div class="mini-card ${w.champion ? 'wc-champ' : 'wc'}"><strong>${w.tourney} ${w.year}</strong> — ${w.result} (${w.goals}G ${w.assists}A)</div>`).join("")
+        : `<span style="color: var(--muted);">Não disputou Copas pela Seleção.</span>`;
+
+      const awSum = document.getElementById("summary-awards");
+      awSum.innerHTML = p.awardHistory.length
+        ? p.awardHistory.map(a => `<div class="mini-card"><strong>⭐ ${a.name}</strong> (${a.year}) — ${a.club}</div>`).join("")
+        : `<span style="color: var(--muted);">Nenhum prêmio individual.</span>`;
 
       const sumTrophies = document.getElementById("summary-trophies");
       sumTrophies.innerHTML = "";
       for (const [k, v] of Object.entries(p.titles)) {
         sumTrophies.innerHTML += `<span class="tag gold-tag">🏆 ${k} (${v}x)</span>`;
-      }
-      for (const [k, v] of Object.entries(p.awards)) {
-        sumTrophies.innerHTML += `<span class="tag">⭐ ${k} (${v}x)</span>`;
       }
     }
 
