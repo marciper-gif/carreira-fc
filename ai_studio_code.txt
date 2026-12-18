@@ -1,4 +1,0 @@
-carreira-fc/
-├── index.html   (o código do jogo que fizemos)
-├── capa.svg     (a capa vetorial, opcional)
-└── README.md    (a descrição do projeto abaixo)
